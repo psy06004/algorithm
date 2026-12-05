@@ -5,17 +5,14 @@ class Solution {
         Deque<Integer> stack = new ArrayDeque<>();
         int[] answer = new int[numbers.length];
         Arrays.fill(answer, -1);
-        int idx = 0;
         
-        for(int a : numbers) {
-            
-            while(!stack.isEmpty() && numbers[stack.peek()] < a) {
-                answer[stack.pop()] = a;
+        for(int i = 0; i < numbers.length; i++) {
+            while(!stack.isEmpty() && numbers[stack.peek()] < numbers[i]) {
+                answer[stack.pop()] = numbers[i];
             }
-            
-            stack.push(idx);
-            idx++;
+            stack.push(i);
         }
+        
         return answer;
     }
 }
