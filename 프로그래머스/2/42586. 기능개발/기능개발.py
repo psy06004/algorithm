@@ -1,13 +1,22 @@
+from collections import deque
+
 def solution(progresses, speeds):
     answer = []
-    release_day = 0
+    q = deque()
     
     for p, s in zip(progresses, speeds):
-        task = (100 - p + s - 1) // s
-        if task > release_day:
-            answer.append(1)
-            release_day = task
-        else:
-            answer[-1] += 1
+        q.append([p, s])
+    
+    while q:
+        num = 0
+        for task in q:
+            task[0] += task[1]
+            
+        while q and q[0][0] >= 100:
+            q.popleft()
+            num += 1
+            
+        if num > 0:
+            answer.append(num)
     
     return answer
