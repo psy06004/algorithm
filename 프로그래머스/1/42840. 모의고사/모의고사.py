@@ -5,11 +5,11 @@ def solution(answers):
     score = [0, 0, 0]
     for i, s in enumerate(answers):
         if s == ans1[i%5]:
-            score[0] = score[0] + 1
+            score[0] += 1
         if s == ans2[i%8]:
-            score[1] = score[1] + 1
+            score[1] += 1
         if s == ans3[i%10]:
-            score[2] = score[2] + 1
+            score[2] += 1
     best = max(score)
     answer = [i+1 for i, s in enumerate(score) if s == best]
     return answer
